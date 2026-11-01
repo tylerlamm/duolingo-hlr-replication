@@ -1,0 +1,15 @@
+# Python virtual environment (rebuild it from requirements.txt)
+.venv/
+
+# Dataset: far too big for git (download steps are in the README)
+data/
+*.csv
+*.csv.gz
+
+# Duolingo's code, cloned separately (it has its own git history)
+halflife-regression/
+
+# Python and Mac clutter
+__pycache__/
+*.pyc
+.DS_Store
