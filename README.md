@@ -4,7 +4,7 @@ A school project replicating Settles & Meeder (2016), "A Trainable Spaced Repeti
 
 Half-life regression (HLR) predicts how likely a student is to remember a word, based on how long it has been since they last practiced it and how they have done with it before.
 
-**Status:** setup and data exploration only. No model has been trained yet. See [notes.md](notes.md) for what has been done so far.
+**Status:** the models are trained and the results match the paper. See [notes.md](notes.md) for what has been done so far.
 
 ## What's in this folder
 
@@ -12,6 +12,11 @@ Half-life regression (HLR) predicts how likely a student is to remember a word, 
 | --- | --- |
 | `explore_sample.py` | Loads 100,000 rows, checks them, and works through the HLR formulas on a real row |
 | `check_full_file.py` | Reads two columns of the full dataset to compare it with the sample |
+| `experiment_py3.py` | Duolingo's code with the small changes it needs for Python 3 |
+| `run_all.sh` | Trains all 8 methods (very slow: about 4 hours) |
+| `evaluate.py` | Scores the predictions the way `evaluation.r` does |
+| `investigate_hlr.py` | Retrains HLR with several seeds (about 35 minutes for both variants) |
+| `compare_and_chart.py` | Builds the comparison with the paper, and the charts |
 | `notes.md` | Notes for the write-up |
 | `requirements.txt` | The exact Python packages used |
 | `halflife-regression/` | Duolingo's code and the paper (not tracked by git, see below) |

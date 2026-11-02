@@ -13,3 +13,12 @@ halflife-regression/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Model outputs (large, and can be regenerated with run_all.sh)
+results/
+
+# Small result tables are worth keeping, even though *.csv is ignored above
+!results_table.csv
+!comparison_table.csv
+!hlr_seed_runs.csv
+!hlr_seed_paths.csv
