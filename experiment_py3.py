@@ -265,13 +265,15 @@ argparser.add_argument('-l', action="store_true", default=False, help='omit lexe
 argparser.add_argument('-t', action="store_true", default=False, help='omit half-life term')
 argparser.add_argument('-m', action="store", dest="method", default='hlr', help="hlr, lr, leitner, pimsleur")
 argparser.add_argument('-x', action="store", dest="max_lines", type=int, default=None, help="maximum number of lines to read (for dev)")
+argparser.add_argument('-seed', action="store", type=int, default=2016, help="random seed for the training shuffle (added; 2016 keeps the old runs repeatable)")
+argparser.add_argument('-lrate', action="store", type=float, default=.001, help="learning rate (added; .001 is Duolingo's default)")
 argparser.add_argument('input_file', action="store", help='log file for training')
 
 
 if __name__ == "__main__":
 
     args = argparser.parse_args()
-    random.seed(2016)  # added: makes the training shuffle repeatable
+    random.seed(args.seed)  # added: makes the training shuffle repeatable
 
     # model diagnostics
     sys.stderr.write('method = "%s"\n' % args.method)
@@ -288,7 +290,7 @@ if __name__ == "__main__":
     sys.stderr.write('|test|  = %d\n' % len(testset))
 
     # train model & print preliminary evaluation info
-    model = SpacedRepetitionModel(method=args.method, omit_h_term=args.t)
+    model = SpacedRepetitionModel(method=args.method, omit_h_term=args.t, lrate=args.lrate)
     model.train(trainset)
     model.eval(testset, 'test')
 
@@ -298,6 +300,11 @@ if __name__ == "__main__":
         [os.path.splitext(os.path.basename(args.input_file).replace('.gz', ''))[0]]
     if args.max_lines is not None:
         filebits.append(str(args.max_lines))
+    # added: keep runs with other seeds or learning rates from overwriting the main files
+    if args.seed != 2016:
+        filebits.append('seed%d' % args.seed)
+    if args.lrate != .001:
+        filebits.append('lrate%g' % args.lrate)
     filebase = '.'.join(filebits)
     if not os.path.exists('results/'):
         os.makedirs('results/')

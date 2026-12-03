@@ -1,0 +1,47 @@
+== Rows and perfect scores ==
+rows: 12,854,226 (train 11,568,803, test 1,285,423)
+whole file: mean p_recall 0.8961, p_recall == 1: 83.89%, p_recall == 0: 7.05%
+train: mean p_recall 0.8962, p_recall == 1: 83.92%, p_recall == 0: 7.05%
+test: mean p_recall 0.8955, p_recall == 1: 83.60%, p_recall == 0: 7.02%
+
+== Lazy-guess baselines on the test set (AUC is 0.5 for any constant) ==
+always 'remembered' (0.9999, the code's clip): MAE 0.1045
+training mean (0.8961): MAE 0.1743
+footnote 7's 0.859: MAE 0.1993
+paper's Table 2 'Constant p-bar' row: MAE 0.175
+
+== Rebuilding predictions from saved weights ==
+seed 2016 vs run_all.sh's own file: max |pp diff| 0.0005, MAE 0.3846 (file: 0.3846)
+seed 1 (rebuilt): MAE 0.1287, mean predicted p 0.962 -> results/hlr.seed1.preds
+
+== The 'boys' example (row 142) ==
+row 142 (train): boys/boy<n><pl>, seen 45, right 38, this session 1/2 (p_recall 0.5), 1.0882 days since last seen
+  observed half-life (from the data): 1.0882 days
+  seed 1 model's predicted half-life: 120.81 days, predicted p: 0.994
+
+== Scoring check: our functions vs SciPy's Mann-Whitney U (an independent AUC) ==
+HLR: AUC ours 0.531939 / SciPy 0.531939; MAE Duolingo's mae() 0.384607 / NumPy 0.384607
+HLR -lex: AUC ours 0.531930 / SciPy 0.531930; MAE Duolingo's mae() 0.388753 / NumPy 0.388753
+HLR -h: AUC ours 0.528236 / SciPy 0.528236; MAE Duolingo's mae() 0.349693 / NumPy 0.349693
+HLR -lex -h: AUC ours 0.528216 / SciPy 0.528216; MAE Duolingo's mae() 0.350002 / NumPy 0.350002
+Leitner: AUC ours 0.542215 / SciPy 0.542215; MAE Duolingo's mae() 0.234671 / NumPy 0.234671
+Pimsleur: AUC ours 0.510309 / SciPy 0.510309; MAE Duolingo's mae() 0.445114 / NumPy 0.445114
+LR: AUC ours 0.487022 / SciPy 0.487022; MAE Duolingo's mae() 0.211109 / NumPy 0.211109
+LR -lex: AUC ours 0.485070 / SciPy 0.485070; MAE Duolingo's mae() 0.211435 / NumPy 0.211435
+largest difference: 1.92e-12
+note: the paper's AUC for LR is 1 - raw AUC (R's pROC picks the direction); proc_auc gives LR 0.5130
+
+== Half-life correlation: the code's 'spearmanr' is really Pearson (seed 1) ==
+experiment.py's spearmanr(): 0.2023
+SciPy pearsonr:              0.2023
+SciPy spearmanr (real):      0.2004
+paper's COR_h for HLR: 0.201
+
+== What the failed seed 2016 run predicts, vs seed 1 (test set) ==
+seed 2016: right 0.143, wrong -0.046, bias 0.984
+  predicted half-life: median 2.50 days, 0.00% stuck at 15 minutes, 0.01% stuck at 274 days; mean predicted p 0.621
+  largest word weights: en:is/be<vbser><pri><p3><sg> -0.673, en:of/of<pr> 0.125, en:we/prpers<prn><subj><p1><mf><pl> 0.067
+seed 1: right 0.007, wrong -0.187, bias 7.348
+  predicted half-life: median 143.47 days, 0.00% stuck at 15 minutes, 0.00% stuck at 274 days; mean predicted p 0.962
+  largest word weights: en:method/method<n><sg> -0.912, en:personality/personality<n><sg> -0.820, de:dreiviertel/dreiviertel<n><nt><pl><acc> 0.820
+observed half-life on the test set: median 274.00 days, 51.76% at the 274-day cap

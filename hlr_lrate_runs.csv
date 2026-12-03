@@ -1,0 +1,2 @@
+variant,seed,lrate,mae,auc,cor_h,median_predicted_h,right,wrong,bias,minutes
+hlr,2016,0.0005,0.1289,0.5382,0.2013,142.68,0.005,-0.192,7.356,5.4

@@ -22,3 +22,5 @@ results/
 !comparison_table.csv
 !hlr_seed_runs.csv
 !hlr_seed_paths.csv
+!shuffle_runs.csv
+!hlr_lrate_runs.csv
